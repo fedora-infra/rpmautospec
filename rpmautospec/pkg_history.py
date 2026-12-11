@@ -340,6 +340,9 @@ class PkgHistoryProcessor:
         commit_result["zflag"] = zflag
         commit_result["z-base"] = z_base
         commit_result["minorbump-number"] = minorbump_number
+        commit_result["macro-release-number"] = (
+            z_base + minorbump_number if zflag else release_number
+        )
 
         log.debug("\tzflag: %s, z-base: %s, minorbump-number: %s", zflag, z_base, minorbump_number)
 
@@ -814,6 +817,9 @@ class PkgHistoryProcessor:
             worktree_result["zflag"] = zflag
             worktree_result["z-base"] = z_base
             worktree_result["minorbump-number"] = minorbump_number
+            worktree_result["macro-release-number"] = (
+                z_base + minorbump_number if zflag else release_number
+            )
 
             # Same pattern as used at the bottom of release_number_visitor()
             pkgrel_with_base = (z_base if zflag else release_number) + base - 1

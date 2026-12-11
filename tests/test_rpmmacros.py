@@ -78,6 +78,7 @@ def test_autorelease(braces, extra, snapshot, prerelease, base, nodisttag):
         pytest.param("-z -e foo", 4, 3, "3.foo.DIST.1", id="extraver"),
         pytest.param("-z -s 19700101", 4, 3, "3.19700101.DIST.1", id="snapinfo"),
         pytest.param("-z", 1, 0, "0.DIST.1", id="fresh-version-or-no-prior-non-z-use"),
+        pytest.param("-z", 103, 100, "100.DIST.3", id="bumped-z-base"),
         pytest.param("", 6, 0, "6.DIST", id="without-z-is-unaffected"),
     ),
 )

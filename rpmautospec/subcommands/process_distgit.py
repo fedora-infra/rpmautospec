@@ -93,7 +93,7 @@ def do_process_distgit(
             f"Couldn’t parse spec file {processor.specfile.name}", code=error, detail=error_detail
         )
 
-    autorelease_number = result["release-number"]
+    autorelease_number = result["macro-release-number"]
     z_base = result["z-base"] or 0
 
     with (

@@ -65,7 +65,9 @@ def do_calculate_release(
         (without dist tag) or just the number.
     :param error_on_unparseable_spec: Whether or not failure at parsing
         the current spec file should raise an exception.
-    :return: the release value or number
+    :return: the release value or number. Note that for specs using %autorelease -z, the number
+        is the plain counter, not what the macro needs: use
+        do_calculate_release_number_and_z_base() for that.
     """
     return _run_release_number_visitor(
         spec_or_path,
@@ -110,9 +112,11 @@ def do_calculate_release_number_and_z_base(
     :param error_on_unparseable_spec: Whether or not failure at parsing
         the current spec file should raise an exception.
     :return: a (release_number, z_base) tuple, to be passed into the %autorelease macro as
-        %_rpmautospec_release_number and %_rpmautospec_release_number_z_base, respectively
+        %_rpmautospec_release_number and %_rpmautospec_release_number_z_base, respectively.
+        With -z in use, release_number is not the plain per-commit counter, but z_base plus the
+        minorbump number, as the macro computes the minorbump as release_number - z_base.
     """
     result = _run_release_number_visitor_full(
         spec_or_path, error_on_unparseable_spec=error_on_unparseable_spec
     )
-    return result["release-number"], result["z-base"] or 0
+    return result["macro-release-number"], result["z-base"] or 0

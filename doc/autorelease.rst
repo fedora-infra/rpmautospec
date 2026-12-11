@@ -74,6 +74,12 @@ counter after it. It persists for the rest of that ``-z`` run the same way it wo
 release number, but has no effect on the plain release number itself: once ``-z`` is dropped again,
 the release number simply continues from where it would have been without the bump.
 
+Build tooling that injects ``%_rpmautospec_release_number`` and
+``%_rpmautospec_release_number_z_base`` (see ``rpmautospec calculate-release --z-base``) gets a
+release number that already accounts for this: with ``-z`` it is ``<pkgrel>`` plus the
+``<minorbump>`` counter, not the plain per-commit counter, because the macro derives the
+``<minorbump>`` as the difference of the two.
+
 Examples
 ========
 

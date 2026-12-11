@@ -621,15 +621,21 @@ class TestPkgHistoryProcessor:
         assert res["z-base"] == 100
         assert res["minorbump-number"] == 2
         assert res["release-complete"] == "100.2"
+        # The macros compute minorbump as (macro-release-number - z-base)
+        assert res["release-number"] == 5
+        assert res["macro-release-number"] == 102
 
         res = _commit("Release: %{autorelease -z}", "Did something!")
         assert res["z-base"] == 100
         assert res["minorbump-number"] == 3
         assert res["release-complete"] == "100.3"
+        assert res["minorbump-number"] == res["macro-release-number"] - res["z-base"]
 
         res = _commit("Release: %autorelease", "Drop -z")
         assert res["zflag"] is False
         assert res["release-complete"] == "7"
+        assert res["macro-release-number"] == 7
+        assert res["release-number"] == 7
 
     @pytest.mark.parametrize(
         "release, expected",

@@ -71,7 +71,15 @@ class RPMSpecParser(SpecParser):
                     with open(errfd.name, "r", errors="replace", encoding="utf-8") as rpmerr_read:
                         raise SpecParserError(rpmerr_read.read()) from err
         finally:
-            rpm.setLogFile(sys.stderr)
+            # sys.stderr can be a short-lived, fd-backed object (e.g. pytest's
+            # --capture=fd replaces it per test) whose fd gets closed and reused
+            # once it's gone out of scope. rpm.setLogFile() binds to that fd number
+            # via fdopen() at call time rather than keeping a live reference to the
+            # Python object, so once the original fd is reused for something else,
+            # rpm silently writes its log output there instead. sys.__stderr__ is
+            # set once at interpreter startup and is never reassigned by capture
+            # frameworks, so its fd stays valid for the life of the process.
+            rpm.setLogFile(sys.__stderr__)
             rpm.reloadConfig()
 
 
